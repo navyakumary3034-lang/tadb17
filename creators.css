@@ -1,0 +1,672 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 650px;
+    background: #d4e4f0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+    padding-bottom: 20px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://bokuyaba-anime-movie.com/assets/img/top/chara/chara_bg_image.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+/* Hero Title */
+.hero-title-container {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.hero-main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #1a1a2e;
+    letter-spacing: 0.3em;
+    font-family: 'IM Fell DW Pica', serif;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+}
+
+/* Characters */
+.hero-character {
+    position: absolute;
+    bottom: 20px;
+    z-index: 2;
+}
+
+.character-left {
+    left: 25%;
+    transform: translateX(-50%);
+}
+
+.character-right {
+    right: 25%;
+    transform: translateX(50%);
+}
+
+.character-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    z-index: 1;
+}
+
+.character-image {
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    z-index: 2;
+}
+
+/* Character Info Circle */
+.character-info-circle {
+    position: absolute;
+    top: 120px;
+    width: 160px;
+    height: 160px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+    z-index: 3;
+    padding: 1.2rem;
+}
+
+.character-left .character-info-circle {
+    left: -120px;
+}
+
+.character-right .character-info-circle {
+    right: -120px;
+}
+
+.character-label {
+    font-size: 0.55rem;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.character-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    font-family: 'Noto Serif JP', serif;
+    text-align: center;
+    margin-bottom: 0.7rem;
+    line-height: 1.4;
+}
+
+.character-arrow {
+    font-size: 0.9rem;
+    color: #1a1a2e;
+    font-weight: 300;
+}
+
+/* Creators Info Section */
+.creators-info {
+    padding: 50px 0;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.creators-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(30, 74, 138, 0.03) 35px, rgba(30, 74, 138, 0.03) 70px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(19, 57, 120, 0.03) 35px, rgba(19, 57, 120, 0.03) 70px);
+    z-index: 0;
+}
+
+.creators-info .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    font-family: 'IM Fell DW Pica', serif;
+}
+
+/* Slider Wrapper */
+.creators-slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Slider Arrows */
+.slider-arrow {
+    flex-shrink: 0;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid #1a1a2e;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: #1a1a2e;
+}
+
+.slider-arrow svg {
+    width: 24px;
+    height: 24px;
+}
+
+.slider-arrow:hover {
+    background: #1e4a8a;
+    border-color: #1e4a8a;
+    color: white;
+}
+
+.slider-arrow:active {
+    transform: scale(0.95);
+}
+
+/* Creators Slider */
+.creators-slider {
+    flex: 1;
+    overflow: hidden;
+}
+
+.creators-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.5s ease;
+}
+
+/* Creator Card */
+.creator-card {
+    flex: 0 0 160px;
+    text-align: center;
+}
+
+.creator-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin: 0 auto 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.creator-card:hover .creator-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.creator-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creator-name-en {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #e91e63;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.creator-name-jp {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.3rem;
+    font-family: 'Noto Serif JP', serif;
+}
+
+.creator-role {
+    font-size: 0.7rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.creator-card {
+    cursor: pointer;
+}
+
+/* Top 5 Anime Section */
+.top-anime-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+    border-top: 3px solid #1a1a2e;
+    position: relative;
+    overflow: hidden;
+}
+
+.top-anime-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(30, 74, 138, 0.03) 35px, rgba(30, 74, 138, 0.03) 70px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(19, 57, 120, 0.03) 35px, rgba(19, 57, 120, 0.03) 70px);
+    z-index: 0;
+}
+
+.top-anime-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.creator-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.selected-creator-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid #1e4a8a;
+    object-fit: cover;
+}
+
+.selected-creator-details {
+    text-align: left;
+}
+
+.selected-creator-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.3rem;
+    font-family: 'Noto Serif JP', serif;
+}
+
+.section-subtitle {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Anime Grid */
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Anime Card */
+.anime-card {
+    position: relative;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.anime-card:hover {
+    transform: translateY(-10px);
+}
+
+.anime-rank {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1e4a8a 0%, #133978 100%);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'IM Fell DW Pica', serif;
+}
+
+.anime-card:nth-child(1) .anime-rank {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #1a1a2e;
+}
+
+.anime-card:nth-child(2) .anime-rank {
+    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+    color: #1a1a2e;
+}
+
+.anime-card:nth-child(3) .anime-rank {
+    background: linear-gradient(135deg, #CD7F32 0%, #B8860B 100%);
+    color: white;
+}
+
+.anime-poster {
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border: 4px solid #1a1a2e;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.anime-poster::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(30, 74, 138, 0.5), transparent);
+    transition: left 0.5s ease;
+}
+
+.anime-card:hover .anime-poster::before {
+    left: 100%;
+}
+
+.anime-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.anime-info {
+    padding: 0 0.5rem;
+}
+
+.anime-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+    font-family: 'Noto Serif JP', serif;
+    line-height: 1.3;
+}
+
+.anime-genre {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.anime-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.stars {
+    color: #FFD700;
+    font-size: 1rem;
+}
+
+.rating-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e4a8a;
+}
+
+/* Social Links Section */
+.social-links-section {
+    margin-top: 4rem;
+    padding: 3rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8eef3 100%);
+    border: 3px solid #1a1a2e;
+    text-align: center;
+}
+
+.social-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 2rem;
+    font-family: 'IM Fell DW Pica', serif;
+}
+
+.social-title span {
+    color: #1e4a8a;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+}
+
+.social-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-5px);
+}
+
+.social-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.social-link.instagram .social-icon {
+    background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #FCAF45 100%);
+}
+
+.social-link.youtube .social-icon {
+    background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+}
+
+.social-link.linkedin .social-icon {
+    background: linear-gradient(135deg, #0077B5 0%, #005582 100%);
+}
+
+.social-link:hover .social-icon {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.social-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+}
+
+.social-link.instagram:hover .social-label {
+    color: #E1306C;
+}
+
+.social-link.youtube:hover .social-label {
+    color: #FF0000;
+}
+
+.social-link.linkedin:hover .social-label {
+    color: #0077B5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-main-title {
+        font-size: 3rem;
+    }
+    
+    .character-image,
+    .character-shadow {
+        max-width: 180px;
+    }
+    
+    .creator-card {
+        flex: 0 0 180px;
+    }
+    
+    .creator-avatar {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-main-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section {
+        height: 500px;
+    }
+    
+    .character-image,
+    .character-shadow {
+        max-width: 150px;
+    }
+    
+    .character-info-circle {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .creators-slider-wrapper {
+        gap: 1rem;
+    }
+    
+    .slider-arrow {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .creator-card {
+        flex: 0 0 150px;
+    }
+    
+    .creator-avatar {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-main-title {
+        font-size: 2rem;
+    }
+    
+    .hero-section {
+        height: 400px;
+    }
+    
+    .character-left {
+        left: 20%;
+    }
+    
+    .character-right {
+        right: 20%;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .creators-track {
+        gap: 1rem;
+    }
+}
+
+
+/* Simple Footer */
+.simple-footer {
+    background: #133978;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.simple-footer p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}

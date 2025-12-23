@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Cast - Telugu Anime Dubbing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="crew.css">
+    
+    <!-- Firebase SDK - Using modular SDK like admin panel -->
+    <!-- Firebase will be loaded dynamically via import() in crew-sync.js -->
+</head>
+<body></body>
+    <!-- Introduction Section -->
+    <section class="introduction-section" id="introduction">
+        <div class="intro-container">
+            <!-- Title -->
+            <h1 class="main-title">INTRODUCTION</h1>
+            
+            <!-- Description -->
+            <div class="intro-description">
+                <p>"Discover the talented voices behind your favorite anime characters."</p>
+            </div>
+            
+            <div class="intro-text">
+                <p>Welcome to our comprehensive voice artist directory.</p>
+                <p>Here you can explore our complete roster of talented voice actors and their impressive body of work.</p>
+                <p>Browse through detailed profiles showcasing each artist's projects, dubbed characters, and contributions to Telugu anime.</p>
+                <p>Click on any artist's image to view their complete portfolio, including all the characters they've brought to life.</p>
+                <p>Our leaderboard section highlights top performers and their achievements in the dubbing industry.</p>
+                <p>This page is designed to celebrate the dedication and artistry of our voice acting team.</p>
+            </div>
+            
+            <!-- Stats -->
+            <div class="intro-stats">
+                <div class="intro-stat-item">
+                    <div class="intro-stat-number" data-target="150">0</div>
+                    <div class="intro-stat-label">Voice Artists</div>
+                </div>
+                <div class="intro-stat-divider"></div>
+                <div class="intro-stat-item">
+                    <div class="intro-stat-number" data-target="45">0</div>
+                    <div class="intro-stat-label">Staff Members</div>
+                </div>
+                <div class="intro-stat-divider"></div>
+                <div class="intro-stat-item">
+                    <div class="intro-stat-number" data-target="25">0</div>
+                    <div class="intro-stat-label">Anime Dubbed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Cast Section -->
+            <section class="section cast-section">
+                <div class="cast-header">
+                    <h2 class="cast-title">
+                        VOICE ARTISTS
+                        <button class="search-toggle-btn" id="searchToggleBtn" aria-label="Search" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </h2>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="search-box-container" id="searchBoxContainer">
+                    <div class="search-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by artist name, character name, or anime title...">
+                        <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="search-results-info" id="searchResultsInfo"></div>
+                </div>
+                
+                <div class="cast-grid">
+                    <!-- Cast cards will be loaded dynamically -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cast Modal -->
+    <div class="modal" id="castModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="65" height="64" viewBox="0 0 65 64">
+                    <path d="M2703.87,85.887l5.66,5.657-57.99,57.983-5.65-5.657Z" transform="translate(-2644.47 -85.875)"></path>
+                    <path d="M2650.13,85.887l57.98,57.983-5.65,5.657-57.99-57.983Z" transform="translate(-2644.47 -85.875)"></path>
+                </svg>
+            </button>
+            <div class="modal-top-section">
+                <div class="modal-card-image">
+                    <img id="modalCardImage" src="" alt="Card Image">
+                </div>
+                
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-cv">
+                        <span class="modal-role" id="modalRole">Character</span>
+                        <span class="modal-cv-name" id="modalCVName">CV: Voice Actor</span>
+                    </div>
+                    <h3 class="modal-name" id="modalName">Character Name</h3>
+                    <div class="modal-works-count">
+                        <div class="works-count-item">
+                            <span class="works-count-number" id="worksCount">0</span>
+                            <span class="works-count-label">Works Dubbed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dubbed Characters Section - Full Width Below -->
+            <div class="dubbed-characters-section">
+                <h4 class="dubbed-title">Dubbed Characters</h4>
+                <div class="dubbed-characters-list" id="dubbedCharactersList">
+                    <!-- Characters will be added dynamically -->
+                </div>
+            </div>
+            
+            <!-- Staff Section -->
+            <div class="staff-works-section">
+                <h4 class="staff-works-title">Staff Works</h4>
+                <div class="staff-works-list" id="staffWorksList">
+                    <!-- Staff works will be added dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Comment Modal -->
+    <div class="modal" id="staffModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="65" height="64" viewBox="0 0 65 64">
+                    <path d="M2703.87,85.887l5.66,5.657-57.99,57.983-5.65-5.657Z" transform="translate(-2644.47 -85.875)"></path>
+                    <path d="M2650.13,85.887l57.98,57.983-5.65,5.657-57.99-57.983Z" transform="translate(-2644.47 -85.875)"></path>
+                </svg>
+            </button>
+            <div class="modal-inner staff-modal-inner">
+                <div class="modal-info">
+                    <div class="modal-cv">
+                        <span class="modal-role" id="staffModalRole">Role</span>
+                    </div>
+                    <h3 class="modal-name" id="staffModalName">Staff Name</h3>
+                    <div class="modal-body" id="staffModalBody">
+                        <p>Staff comment will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Details Modal -->
+    <div class="modal" id="characterDetailsModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content character-details-content">
+            <button class="modal-close" aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="65" height="64" viewBox="0 0 65 64">
+                    <path d="M2703.87,85.887l5.66,5.657-57.99,57.983-5.65-5.657Z" transform="translate(-2644.47 -85.875)"></path>
+                    <path d="M2650.13,85.887l57.98,57.983-5.65,5.657-57.99-57.983Z" transform="translate(-2644.47 -85.875)"></path>
+                </svg>
+            </button>
+            <div class="character-details-inner">
+                <div class="character-details-image">
+                    <img id="charDetailsImage" src="" alt="Character">
+                    <img src="https://horimiya-anime.com/assets/img/main/btn_onair1.png" alt="Border" class="character-details-border">
+                </div>
+                <div class="character-details-info">
+                    <h3 class="character-details-name" id="charDetailsName">Character Name</h3>
+                    <p class="character-details-anime" id="charDetailsAnime">Anime Title</p>
+                    <p class="character-details-cv" id="charDetailsCV">CV: Voice Actor</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="simple-footer">
+        <p>© 2024 TADB - Telugu Anime Database. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Load crew sync first (loads data from Firebase) -->
+    <script src="crew-sync.js"></script>
+    
+    <!-- Then load crew UI logic -->
+    <script src="crew.js"></script>
+    
+    <script>
+        console.log('✓ All scripts loaded');
+    </script>
+</body>
+</html>

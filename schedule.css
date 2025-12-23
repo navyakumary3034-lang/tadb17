@@ -1,0 +1,669 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #1a1a2e;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 650px;
+    background: #d4e4f0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+    padding-bottom: 20px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://bokuyaba-anime-movie.com/assets/img/top/chara/chara_bg_image.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+/* Hero Title */
+.hero-title-container {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.hero-main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #1a1a2e;
+    letter-spacing: 0.3em;
+    font-family: 'IM Fell DW Pica', serif;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.5);
+}
+
+/* Characters */
+.hero-character {
+    position: absolute;
+    bottom: 20px;
+    z-index: 2;
+}
+
+.character-left {
+    left: 25%;
+    transform: translateX(-50%);
+}
+
+.character-right {
+    right: 25%;
+    transform: translateX(50%);
+}
+
+.character-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    z-index: 1;
+}
+
+.character-image {
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    z-index: 2;
+}
+
+/* Character Info Circle */
+.character-info-circle {
+    position: absolute;
+    top: 120px;
+    width: 160px;
+    height: 160px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+    z-index: 3;
+    padding: 1.2rem;
+}
+
+.character-left .character-info-circle {
+    left: -120px;
+}
+
+.character-right .character-info-circle {
+    right: -120px;
+}
+
+.character-label {
+    font-size: 0.55rem;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.character-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    font-family: 'Noto Serif JP', serif;
+    text-align: center;
+    margin-bottom: 0.7rem;
+    line-height: 1.4;
+}
+
+.character-arrow {
+    font-size: 0.9rem;
+    color: #1a1a2e;
+    font-weight: 300;
+}
+
+/* Quick Navigation Section */
+.quick-nav-section {
+    padding: 3rem 0;
+    background: transparent;
+}
+
+.quick-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.nav-box {
+    background: transparent;
+    border: 3px solid #133978;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-box:hover {
+    background: #133978;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(19, 57, 120, 0.3);
+}
+
+.nav-icon {
+    width: 60px;
+    height: 60px;
+    background: #133978;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover .nav-icon {
+    background: #fff;
+}
+
+.nav-icon svg {
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover .nav-icon svg {
+    color: #133978;
+}
+
+.nav-box h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #133978;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover h3 {
+    color: #fff;
+}
+
+.nav-box p {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Schedule Sections */
+.schedule-section,
+.upcoming-section,
+.tv-shows-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+.schedule-section::before,
+.upcoming-section::before,
+.tv-shows-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(30, 74, 138, 0.03) 35px, rgba(30, 74, 138, 0.03) 70px),
+        repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(19, 57, 120, 0.03) 35px, rgba(19, 57, 120, 0.03) 70px);
+    z-index: 0;
+}
+
+.schedule-section .container,
+.upcoming-section .container,
+.tv-shows-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.upcoming-section {
+    background: transparent;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #133978;
+    font-family: 'IM Fell DW Pica', serif;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Schedule Grid */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.schedule-card {
+    border: 3px solid #1a1a2e;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.schedule-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(19, 57, 120, 0.2);
+}
+
+.anime-poster {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.anime-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.live-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ff4444;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.upcoming-badge {
+    background: #ff9800;
+}
+
+.tv-badge {
+    background: #4caf50;
+}
+
+.schedule-info {
+    padding: 1.5rem;
+}
+
+.anime-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 0.5rem;
+}
+
+.episode-info {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.platform-info {
+    margin-bottom: 1rem;
+}
+
+.platform-badge {
+    display: inline-block;
+    background: #133978;
+    color: #fff;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+.time-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #133978;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.time-info svg {
+    flex-shrink: 0;
+}
+
+/* Countdown Timer */
+.countdown {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding-top: 1rem;
+    border-top: 2px solid #e0e0e0;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #133978;
+    font-family: 'Inter', sans-serif;
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.25rem;
+}
+
+/* Quick Navigation Section */
+.quick-nav-section {
+    padding: 3rem 0;
+    background: #f8f9fa;
+}
+
+.quick-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.nav-box {
+    background: #fff;
+    border: 3px solid #1a1a2e;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover {
+    background: #133978;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(19, 57, 120, 0.3);
+}
+
+.nav-box h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0;
+    font-family: 'IM Fell DW Pica', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.nav-box:hover h3 {
+    color: #fff;
+}
+
+/* Schedule Content Sections */
+.schedule-content-section {
+    padding: 5rem 0;
+    background: #f8f9fa;
+}
+
+.content-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #133978;
+    font-family: 'IM Fell DW Pica', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Schedule Cards */
+.schedule-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.schedule-card-paper {
+    position: relative;
+    background: url('https://shiboyugi-anime.com/core_sys/images/main/cont/chara/bg.png');
+    background-size: 100% 100%;
+    padding: 3rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.schedule-card-paper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card-content {
+    position: relative;
+    display: block;
+}
+
+.card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-right: 120px;
+    padding-left: 2rem;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: #1a1a2e;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+.card-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.card-right img {
+    width: auto;
+    max-width: 80px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Simple Footer */
+.simple-footer {
+    background: #133978;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 0;
+}
+
+.simple-footer p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .quick-nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+
+    .quick-nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .schedule-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .hero-main-title {
+        font-size: 3.5rem;
+    }
+    
+    .character-image {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-nav-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .nav-box {
+        padding: 2rem 1.5rem;
+    }
+    
+    .nav-box h3 {
+        font-size: 1.5rem;
+    }
+    
+    .content-title {
+        font-size: 2rem;
+    }
+    
+    .schedule-cards {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .card-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .schedule-card-paper {
+        padding: 2rem;
+    }
+    
+    .card-right img {
+        max-width: 250px;
+    }
+    
+
+    .quick-nav-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .nav-box {
+        padding: 2rem 1.5rem;
+    }
+    
+    .schedule-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .hero-main-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .character-left,
+    .character-right {
+        display: none;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TADB</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="site-notice.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h2>TADB Admin</h2>
+                </a>
+                <button class="close-sidebar" id="closeSidebar">✕</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#artists" class="nav-item active" data-section="artists">
+                    <i class="fas fa-users"></i>
+                    <span>Artists Management</span>
+                </a>
+                <a href="#posts" class="nav-item" data-section="posts">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Posts Management</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-back">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Site</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Artists Management</h1>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Wrapper -->
+            <div class="content-wrapper">
+                <!-- Firebase Status -->
+                <div id="firebaseStatus"></div>
+                
+                <!-- Artists Management Section -->
+                <section id="artists-section" class="content-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> Artists Management</h2>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn-secondary" onclick="window.open('firebase-config.html', '_blank')" title="Configure Firebase">
+                                <i class="fas fa-fire"></i> Firebase Config
+                            </button>
+                            <button class="btn-secondary" onclick="downloadArtistsJSON()" title="Export artists data">
+                                <i class="fas fa-download"></i> Export JSON
+                            </button>
+                            <button class="btn-primary" onclick="showArtistForm()">
+                                <i class="fas fa-plus"></i> New Artist
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Info Message -->
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-secondary); border: 2px solid var(--accent-yellow); border-left-width: 4px;">
+                        <p style="margin: 0; color: var(--text-primary);">
+                            <i class="fas fa-info-circle" style="color: var(--accent-yellow);"></i>
+                            <strong>Note:</strong> After adding/editing artists, the <code>artists-data.json</code> file will be automatically downloaded. 
+                            Replace the existing file in your project folder with the downloaded file.
+                        </p>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div style="margin-bottom: 1.5rem; background: var(--card-bg); border: 2px solid var(--border-color); padding: 1rem;">
+                        <div style="display: flex; gap: 0.75rem; align-items: center;">
+                            <input 
+                                type="text" 
+                                id="artistSearchInput" 
+                                placeholder="🔍 Search by ID or Name..." 
+                                style="flex: 1; padding: 0.75rem; background: var(--bg-secondary); border: 2px solid var(--border-color); color: var(--text-primary); font-size: 0.95rem;"
+                                oninput="searchArtists()"
+                            />
+                            <button class="btn-secondary" onclick="clearArtistSearch()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        <div id="artistSearchResults" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;"></div>
+                    </div>
+
+                    <!-- Artist Form -->
+                    <div id="artistForm" class="editor-form" style="display: none;">
+                        <div class="form-card">
+                            <h3><i class="fas fa-user"></i> Artist Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Artist ID <span class="required">*</span></label>
+                                    <input type="text" id="artistId" placeholder="artist-1">
+                                    <button type="button" class="btn-secondary" onclick="autoGenerateArtistId()" style="margin-top: 0.5rem;">
+                                        <i class="fas fa-magic"></i> Auto ID
+                                    </button>
+                                    <small>Unique identifier for the artist</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Artist Name <span class="required">*</span></label>
+                                    <input type="text" id="artistName" placeholder="Sai Sujith">
+                                </div>
+                                <div class="form-group">
+                                    <label>Type <span class="required">*</span></label>
+                                    <select id="artistType" style="width: 100%; padding: 0.75rem; background: var(--bg-secondary); border: 2px solid var(--border-color); color: var(--text-primary);">
+                                        <option value="">Select Type</option>
+                                        <option value="Voice Artist">Voice Artist</option>
+                                        <option value="Staff">Staff</option>
+                                        <option value="Director">Director</option>
+                                        <option value="Producer">Producer</option>
+                                        <option value="Writer">Writer</option>
+                                        <option value="Animator">Animator</option>
+                                        <option value="Music Composer">Music Composer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Instagram ID</label>
+                                    <input type="text" id="artistInstaId" placeholder="@username">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Image URL <span class="required">*</span></label>
+                                    <input type="url" id="artistImage" placeholder="https://...">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Description</label>
+                                    <textarea id="artistDescription" rows="4" placeholder="Artist bio and information..." style="width: 100%; padding: 0.75rem; background: var(--bg-secondary); border: 2px solid var(--border-color); color: var(--text-primary); font-family: inherit; resize: vertical;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button class="btn-success" onclick="saveArtist()">
+                                <i class="fas fa-save"></i> Save Artist
+                            </button>
+                            <button class="btn-primary" onclick="copyArtistJSON()" style="background: var(--accent-yellow); color: #000;">
+                                <i class="fas fa-copy"></i> Copy JSON
+                            </button>
+                            <button class="btn-secondary" onclick="hideArtistForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Artists Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Instagram</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="artistsTableBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">No artists yet. Create your first artist!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Posts Section -->
+                <section id="posts-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-file-alt"></i> Posts Management</h2>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn-success" onclick="reloadPostsFromFirebase()" title="Reload posts from Firebase">
+                                <i class="fas fa-sync"></i> Reload from Firebase
+                            </button>
+                            <button class="btn-primary" onclick="showPostForm()">
+                                <i class="fas fa-plus"></i> New Post
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div style="margin-bottom: 1.5rem; background: var(--card-bg); border: 2px solid var(--border-color); padding: 1rem;">
+                        <div style="display: flex; gap: 0.75rem; align-items: center;">
+                            <input 
+                                type="text" 
+                                id="postSearchInput" 
+                                placeholder="🔍 Search by ID or Title..." 
+                                style="flex: 1; padding: 0.75rem; background: var(--bg-secondary); border: 2px solid var(--border-color); color: var(--text-primary); font-size: 0.95rem;"
+                                oninput="searchPosts()"
+                            />
+                            <button class="btn-secondary" onclick="clearPostSearch()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        <div id="postSearchResults" style="margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;"></div>
+                    </div>
+
+                    <!-- Post Form - Complete with All Fields -->
+                    <div id="postForm" class="editor-form" style="display: none;">
+                        
+                        <!-- Live Preview & Code Toggle -->
+                        <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; justify-content: space-between; align-items: center;">
+                            <button type="button" class="btn-primary" onclick="openApplyCodeModal()" style="background: var(--accent-yellow); color: #000;">
+                                <i class="fas fa-file-import"></i> Apply Code
+                            </button>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button type="button" class="btn-secondary" onclick="toggleLivePreview()" id="previewToggleBtn">
+                                    <i class="fas fa-eye"></i> Show Live Preview
+                                </button>
+                                <button type="button" class="btn-secondary" onclick="toggleCodeView()" id="codeToggleBtn">
+                                    <i class="fas fa-code"></i> Show Code
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Form and Preview Container -->
+                        <div id="formPreviewContainer" style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                            
+                            <!-- Form Column -->
+                            <div id="formColumn">
+                        
+                        <!-- Form sections will be added here -->
+                        
+                        <!-- Post ID & Card Info Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-id-card"></i> Post ID & Card Info</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Post ID <span class="required">*</span></label>
+                                    <input type="number" id="postId" placeholder="1">
+                                    <button type="button" class="btn-secondary" onclick="autoGeneratePostId()" style="margin-top: 0.5rem;">
+                                        <i class="fas fa-magic"></i> Auto ID
+                                    </button>
+                                    <small id="postIdSuggestion" style="color: var(--text-secondary); display: block; margin-top: 0.25rem;"></small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Card Title <span class="required">*</span></label>
+                                    <input type="text" id="cardTitle" placeholder="Spy x Family" oninput="autoFillIntroTitle()">
+                                    <small>Title shown on the homepage card</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Year Badge</label>
+                                    <input type="text" id="cardYearBadge" placeholder="2022-25">
+                                    <small>Year range for the card</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Season Badge</label>
+                                    <input type="text" id="cardSeasonBadge" placeholder="3 Seasons">
+                                    <small>Season info for the card</small>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Card Poster Image URL <span class="required">*</span></label>
+                                    <input type="url" id="cardPosterImage" placeholder="https://...">
+                                    <small>Poster image shown on the homepage card</small>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Logo URL <span class="required">*</span></label>
+                                    <input type="url" id="logoUrl" placeholder="https://..." oninput="autoFillSidebarLogo()">
+                                    <small>Logo used in sidebar and introduction section</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sidebar Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-sidebar"></i> Sidebar</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Sidebar Logo URL</label>
+                                    <input type="url" id="sidebarLogo" placeholder="https://..." readonly style="background: var(--bg-tertiary);">
+                                    <small style="color: var(--accent-yellow);">✓ Auto-filled from Logo URL above</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Introduction Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-info-circle"></i> Introduction Section</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Introduction Logo</label>
+                                    <input type="url" id="introLogo" placeholder="https://..." readonly style="background: var(--bg-tertiary);">
+                                    <small style="color: var(--accent-yellow);">✓ Auto-filled from Logo URL</small>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Main Title</label>
+                                    <input type="text" id="introMainTitle" placeholder="Spy x Family" readonly style="background: var(--bg-tertiary);">
+                                    <small style="color: var(--accent-yellow);">✓ Auto-filled from Card Title</small>
+                                </div>
+                            </div>
+                            
+                            <h4 style="color: var(--primary-blue); margin: 1.5rem 0 1rem 0;">Seasons</h4>
+                            <button type="button" class="btn-primary" onclick="addIntroSeason()">
+                                <i class="fas fa-plus"></i> Add Season
+                            </button>
+                            <div id="introSeasonsContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Story Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-book"></i> Story Section</h3>
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label>Story Text <span class="required">*</span></label>
+                                    <textarea id="storyText" rows="8" placeholder="Enter the story description here..." style="width: 100%; padding: 0.75rem; background: var(--bg-secondary); border: 2px solid var(--border-color); color: var(--text-primary); font-family: inherit; resize: vertical;"></textarea>
+                                    <small>Main story/plot description</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cast Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-users"></i> Cast Section</h3>
+                            <button type="button" class="btn-primary" onclick="addCastMember()">
+                                <i class="fas fa-plus"></i> Add Cast Member
+                            </button>
+                            <div id="castContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Staff Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-user-tie"></i> Staff Section</h3>
+                            <button type="button" class="btn-primary" onclick="addStaffMember()">
+                                <i class="fas fa-plus"></i> Add Staff Member
+                            </button>
+                            <div id="staffContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Where to Watch Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-tv"></i> Where to Watch</h3>
+                            <button type="button" class="btn-primary" onclick="addPlatformItem()">
+                                <i class="fas fa-plus"></i> Add Platform
+                            </button>
+                            <div id="platformsContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Trailers Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-film"></i> Trailers</h3>
+                            <button type="button" class="btn-primary" onclick="addTrailerItem()">
+                                <i class="fas fa-plus"></i> Add Trailer
+                            </button>
+                            <div id="trailersContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Media / Review Videos Section -->
+                        <div class="form-card">
+                            <h3><i class="fas fa-video"></i> Media / Review Videos</h3>
+                            <button type="button" class="btn-primary" onclick="addReviewVideo()">
+                                <i class="fas fa-plus"></i> Add Review Video
+                            </button>
+                            <div id="reviewVideosContainer" style="margin-top: 1rem;"></div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button class="btn-success" onclick="savePost()">
+                                <i class="fas fa-save"></i> Save Post
+                            </button>
+                            <button class="btn-primary" onclick="copyPostJSON()" style="background: var(--accent-yellow); color: #000;">
+                                <i class="fas fa-copy"></i> Copy JSON
+                            </button>
+                            <button class="btn-secondary" onclick="hidePostForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                        
+                        </div>
+                        <!-- End Form Column -->
+                        
+                        
+                        <!-- Live Preview Column -->
+                        <div id="previewColumn" style="display: none;">
+                            <div class="form-card" style="position: sticky; top: 20px;">
+                                <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                                <div id="livePreview" style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; min-height: 400px;">
+                                    <!-- Movie Card Preview -->
+                                    <div class="preview-card">
+                                        <div class="preview-poster">
+                                            <img id="previewPoster" src="https://via.placeholder.com/300x450?text=Poster" alt="Preview" style="width: 100%; border-radius: 8px;">
+                                        </div>
+                                        <div class="preview-info" style="margin-top: 1rem;">
+                                            <h4 id="previewTitle" style="color: var(--primary-yellow); margin-bottom: 0.5rem;">Title Preview</h4>
+                                            <div class="preview-meta" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                                <span id="previewYear" class="preview-badge">2025</span>
+                                                <span id="previewRating" class="preview-badge">⭐ 0.0</span>
+                                                <span id="previewAgeRating" class="preview-badge">PG-13</span>
+                                            </div>
+                                            <div id="previewGenres" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Genres</div>
+                                            <div id="previewSynopsis" style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; max-height: 150px; overflow-y: auto;">Synopsis will appear here...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Preview Column -->
+                        
+                        <!-- Code View Column -->
+                        <div id="codeColumn" style="display: none;">
+                            <div class="form-card" style="position: sticky; top: 20px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h3><i class="fas fa-code"></i> JSON Code</h3>
+                                    <button type="button" class="btn-secondary" onclick="copyCode()" style="padding: 0.5rem 1rem;">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <div id="codeView" style="background: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 8px; min-height: 400px; max-height: 600px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.6;">
+                                    <pre id="codeContent" style="margin: 0; white-space: pre-wrap; word-wrap: break-word;">// Type in form fields to see JSON code...</pre>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Code Column -->
+                        
+                        </div>
+                        <!-- End Form Preview Container -->
+                    </div>
+
+                    <!-- Posts List -->
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Year</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="postsTableBody">
+                                <tr>
+                                    <td colspan="4" class="empty-state">No posts yet. Create your first post!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="admin.js"></script>
+    <script src="admin-nav-fix.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mobile Navigation Bar - Only visible on mobile -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-menu" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="mobile-nav-logo">TADB</div>
+        <div class="mobile-nav-search" id="mobileSearchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Dropdown -->
+    <div class="mobile-search-dropdown" id="mobileSearchDropdown">
+        <div class="mobile-search-container">
+            <input type="text" class="mobile-search-input" placeholder="Search anime titles, genres...">
+            <button class="mobile-search-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Button - Only visible on desktop -->
+    <div class="menu-button" id="menuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Menu Overlay -->
+    <div class="menu-overlay" id="menuOverlay">
+        <nav class="menu-nav">
+            <a href="#home" class="menu-link">Home</a>
+            <a href="#about" class="menu-link">About</a>
+            <a href="#services" class="menu-link">Services</a>
+            <a href="#contact" class="menu-link">Contact</a>
+        </nav>
+    </div>
+
+    <main></main>
+        <section id="home" class="hero">
+            <!-- Slider Navigation -->
+            <div class="slider-nav">
+                <div class="slider-indicators" id="sliderIndicators">
+                    <button class="indicator active" data-index="0"></button>
+                    <button class="indicator" data-index="1"></button>
+                    <button class="indicator" data-index="2"></button>
+                </div>
+            </div>
+
+            <div class="hero-slider">
+                <!-- Anime 1 -->
+                <div class="anime-slide active">
+                    <div class="hero-container">
+                        <div class="hero-left">
+                            <img src="https://champignon-pr.com/wp/wp-content/themes/champignon/images/kv1.webp" alt="Anime 1 Poster">
+                        </div>
+                        <div class="hero-right">
+                            <div class="hero-logo">
+                                <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/logo/webp/logo.webp" alt="Logo">
+                            </div>
+                            
+                            <div class="hero-info">
+                                <div class="hero-broadcast">
+                                    2026年4月からTBSほかにて放送予定
+                                </div>
+                                
+                                <div class="hero-divider"></div>
+                                
+                                <div class="hero-pickup">
+                                    <h3>
+                                        <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/icon/icon_star.svg" alt="star" class="star-icon">
+                                        PICKUP MOVIE
+                                        <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/icon/icon_star.svg" alt="star" class="star-icon">
+                                    </h3>
+                                    <div class="hero-pickup-content">
+                                        <div class="pickup-item">
+                                            <img src="https://haibarakun-anime.com/wp/wp-content/uploads/2025/11/%E7%81%B0%E5%8E%9F_%E3%83%86%E3%82%A3%E3%82%B6%E3%83%BCPV%E3%82%B5%E3%83%A0%E3%83%8D-1024x576.jpg" alt="Teaser PV">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anime 2 -->
+                <div class="anime-slide">
+                    <div class="hero-container">
+                        <div class="hero-left">
+                            <img src="https://gachiakuta-anime.com/assets/img/top/main/kv.jpg" alt="Anime 2 Poster">
+                        </div>
+                        <div class="hero-right">
+                            <div class="hero-logo">
+                                <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=600/keyart/GP5HJ84P7-title_logo-en-us" alt="Anime Title 2">
+                            </div>
+                            
+                            <div class="hero-info">
+                                <div class="hero-broadcast">
+                                    Coming Soon 2026
+                                </div>
+                                
+                                <div class="hero-divider"></div>
+                                
+                                <div class="hero-pickup">
+                                    <h3>
+                                        <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=600/keyart/GP5HJ84P7-title_logo-en-us" alt="star" class="star-icon">
+                                        PICKUP MOVIE
+                                        <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/icon/icon_star.svg" alt="star" class="star-icon">
+                                    </h3>
+                                    <div class="hero-pickup-content">
+                                        <div class="pickup-item">
+                                            <img src="https://haibarakun-anime.com/wp/wp-content/uploads/2025/11/%E7%81%B0%E5%8E%9F_%E3%83%86%E3%82%A3%E3%82%B6%E3%83%BCPV%E3%82%B5%E3%83%A0%E3%83%8D-1024x576.jpg" alt="Trailer 2">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anime 3 -->
+                <div class="anime-slide">
+                    <div class="hero-container">
+                        <div class="hero-left">
+                            <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/fv/webp/vis_000.webp" alt="Anime 3 Poster">
+                        </div>
+                        <div class="hero-right">
+                            <div class="hero-logo">
+                                <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=600/keyart/G1XHJV0G7-title_logo-en-us" alt="Logo">
+                            </div>
+                            
+                            <div class="hero-info">
+                                <div class="hero-broadcast">
+                                    Airing Now
+                                </div>
+                                
+                                <div class="hero-divider"></div>
+                                
+                                <div class="hero-pickup">
+                                    <h3>
+                                        <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/icon/icon_star.svg" alt="star" class="star-icon">
+                                        PICKUP MOVIE
+                                        <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/icon/icon_star.svg" alt="star" class="star-icon">
+                                    </h3>
+                                    <div class="hero-pickup-content">
+                                        <div class="pickup-item">
+                                            <img src="https://haibarakun-anime.com/wp/wp-content/uploads/2025/11/%E7%81%B0%E5%8E%9F_%E3%83%86%E3%82%A3%E3%82%B6%E3%83%BCPV%E3%82%B5%E3%83%A0%E3%83%8D-1024x576.jpg" alt="Trailer 3">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Villain Section - Only visible on mobile -->
+        <section class="mobile-villain-section">
+            <div class="villain-slider-container">
+                <div class="villain-slider" id="villainSlider">
+                    <!-- Villain Card 1 -->
+                    <div class="villain-card active">
+                        <div class="villain-image">
+                            <img src="https://champignon-pr.com/wp/wp-content/themes/champignon/images/kv1.webp" alt="Anime 1">
+                        </div>
+                        <div class="villain-overlay">
+                            <div class="villain-logo">
+                                <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/_common/logo/webp/logo.webp" alt="Logo">
+                            </div>
+                            <div class="villain-info">
+                                <span class="villain-rating">U/A 16+</span>
+                                <span class="villain-meta">Sub | Dub • Action, Adventure</span>
+                            </div>
+                            <div class="villain-actions">
+                                <button class="villain-btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    CONTINUE S1 E1
+                                </button>
+                                <button class="villain-btn-bookmark">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Villain Card 2 -->
+                    <div class="villain-card">
+                        <div class="villain-image">
+                            <img src="https://gachiakuta-anime.com/assets/img/top/main/kv.jpg" alt="Anime 2">
+                        </div>
+                        <div class="villain-overlay">
+                            <div class="villain-logo">
+                                <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=600/keyart/GP5HJ84P7-title_logo-en-us" alt="Logo">
+                            </div>
+                            <div class="villain-info">
+                                <span class="villain-rating">U/A 16+</span>
+                                <span class="villain-meta">Sub | Dub • Fantasy, Drama</span>
+                            </div>
+                            <div class="villain-actions">
+                                <button class="villain-btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    CONTINUE S1 E5
+                                </button>
+                                <button class="villain-btn-bookmark">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Villain Card 3 -->
+                    <div class="villain-card">
+                        <div class="villain-image">
+                            <img src="https://haibarakun-anime.com/wp/wp-content/themes/haibarakun-anime-theme/_assets/images/fv/webp/vis_000.webp" alt="Anime 3">
+                        </div>
+                        <div class="villain-overlay">
+                            <div class="villain-logo">
+                                <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=contain,format=auto,quality=85,width=600/keyart/G1XHJV0G7-title_logo-en-us" alt="Logo">
+                            </div>
+                            <div class="villain-info">
+                                <span class="villain-rating">U/A 13+</span>
+                                <span class="villain-meta">Sub | Dub • Comedy, Slice of Life</span>
+                            </div>
+                            <div class="villain-actions">
+                                <button class="villain-btn-primary">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    START WATCHING
+                                </button>
+                                <button class="villain-btn-bookmark">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Villain Slider Indicators -->
+                <div class="villain-indicators" id="villainIndicators">
+                    <button class="villain-indicator active" data-index="0"></button>
+                    <button class="villain-indicator" data-index="1"></button>
+                    <button class="villain-indicator" data-index="2"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search anime titles, genres, or characters...">
+                    <button class="search-button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Posts -->
+        <section class="featured-section">
+            <div class="container">
+                <div class="featured-header">
+                    <div class="featured-icon-left">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 50 L40 30 L40 40 L80 40 L80 60 L40 60 L40 70 Z" fill="currentColor">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
+                            </path>
+                        </svg>
+                    </div>
+                    <h2 class="featured-title">Featured Posts</h2>
+                    <div class="featured-icon-right">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M80 50 L60 30 L60 40 L20 40 L20 60 L60 60 L60 70 Z" fill="currentColor">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="1s" repeatCount="indefinite" />
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="movie-grid" id="movieGrid">
+                    <!-- Posts will be added here via dashboard -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="quick-links-section">
+            <div class="container">
+                <h2 class="quick-links-title">Explore More</h2>
+                <div class="quick-links-grid">
+                    <a href="crew.html" class="link-box">Voice Artists</a>
+                    <a href="../Schedule/schedule.html" class="link-box">Schedules</a>
+                    <a href="../Creators/creators.html" class="link-box">Creators</a>
+                    <a href="#top-rated" class="link-box">Top Rated IMDB</a>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <button class="scroll-to-top" id="scrollToTop">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4L4 12h5v8h6v-8h5z" fill="currentColor"/>
+            </svg>
+        </button>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h1 class="logo-text">TADB</h1>
+                <p class="logo-subtitle">Telugu Anime Database</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-button">
+                    <span>X ポスト</span>
+                </a>
+            </div>
+            <div class="footer-copyright">
+                <p>©制作・著作/「シャンピニオンの魔女」製作委員会</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="firebase-post-loader.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

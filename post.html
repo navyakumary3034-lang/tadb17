@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Page - Anime Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+    <main class="post-page">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="https://gachiakuta-anime.com/assets/img/top/main/logo.png" alt="Logo">
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#introduction" class="nav-item active">Introduction</a>
+                <a href="#storyline" class="nav-item">Story & Cast</a>
+                <a href="#staff" class="nav-item">Staff & Cast</a>
+                <a href="#platfrom" class="nav-item">Where to Watch</a>
+                <a href="#trailers" class="nav-item">Trailers & Media</a>
+            </nav>
+            <div class="sidebar-share">
+                <span>SHARE</span>
+                <div class="share-icons">
+                    <a href="#" class="share-icon">IG</a>
+                    <a href="#" class="share-icon">YT</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Floating Menu Button - Mobile Only -->
+        <button class="floating-menu-btn" id="floatingMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Top Navigation Bar -->
+        <nav class="top-navbar" id="topNavbar">
+            <div class="navbar-container">
+                <a href="../main-page/index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+                <div class="navbar-links">
+                    <a href="#introduction" class="navbar-link">Info</a>
+                    <a href="#staff" class="navbar-link">Staff & Cast</a>
+                    <a href="#platfrom" class="navbar-link">Where to Watch</a>
+                    <a href="#trailers" class="navbar-link">Media</a>
+                </div>
+            </div>
+        </nav>
+
+
+
+        <!-- Introduction Section -->
+        <section class="introduction-section" id="introduction">
+            <div class="intro-container">
+                <!-- Logo -->
+                <div class="intro-logo">
+                    <img src="" alt="Logo">
+                </div>
+                
+                <!-- Title -->
+                <h1 class="main-title">Loading...</h1>
+                
+                <!-- Season Tabs -->
+                <div class="season-tabs">
+                    <!-- Tabs will be loaded from JSON -->
+                </div>
+                
+                <!-- Season Content will be dynamically added -->
+            </div>
+        </section>
+
+        <!-- Storyline Section -->
+        <section class="storyline-section" id="storyline">
+            <div class="storyline-container">
+                <h2 class="storyline-title">STORYLINE</h2>
+                <p class="storyline-text">
+                    In a world where trash defines your worth, a young boy named Rudo lives in the slums, 
+                    dreaming of a better life. When he's exiled to the dangerous wasteland known as "The Pit," 
+                    he discovers a hidden power within the garbage that could change everything. 
+                    Join Rudo on his journey as he fights to survive and uncover the truth behind his world.
+                </p>
+            </div>
+        </section>
+
+        <!-- Staff & Cast Section -->
+        <section class="staff-cast-section" id="staff">
+            <div class="staff-cast-container">
+                <h2 class="section-title">STAFF & CAST</h2>
+                
+                <!-- Staff Section -->
+                <div class="staff-section-wrapper">
+                    <h3 class="subsection-title">Staff</h3>
+                    <div class="staff-list-simple">
+                        <!-- Staff items will be loaded from JSON -->
+                    </div>
+                </div>
+
+                <!-- Cast Section -->
+                <div class="cast-section-wrapper">
+                    <h3 class="subsection-title">Cast</h3>
+                    <div class="cast-grid">
+                        <!-- Cast cards will be loaded from JSON -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animated Character Image -->
+            <div class="staff-cast-animated-character">
+                <img src="https://kimengumi.com/assets/img/top/deco_rei.png" alt="Character">
+            </div>
+        </section>
+
+        <!-- Cast Modal -->
+        <div class="cast-modal" id="castModal">
+            <div class="modal-overlay-cast"></div>
+            <div class="modal-content-cast">
+                <!-- Close Button -->
+                <button class="modal-close-cast" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <!-- Navigation Arrows -->
+                <button class="modal-nav-arrow modal-prev-arrow" id="modalPrevCast">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M15 18L9 12L15 6" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="modal-nav-arrow modal-next-arrow" id="modalNextCast">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18L15 12L9 6" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                
+                <!-- Decorative Elements -->
+                <div class="decorative-element"></div>
+                <div class="decorative-element"></div>
+                <div class="decorative-element"></div>
+                <div class="decorative-element"></div>
+                <div class="decorative-element"></div>
+                
+                <div class="modal-inner-cast">
+                    <!-- Left Side - Character Image -->
+                    <div class="modal-image-cast">
+                        <img id="modalImageCast" src="https://images.microcms-assets.io/assets/38fdaa7314784b2d8ae9c5f0b16c202d/9b3eb43d035446c0985686e3e20f7c83/chara_img1-2.png" alt="Character">
+                    </div>
+                    
+                    <!-- Right Side - Character Info -->
+                    <div class="modal-info-cast">
+                        <h3 class="modal-name-cast" id="modalNameCast">本城寺莉香</h3>
+                        <div class="modal-cv-cast">
+                            <span class="modal-cv-label">CV</span>
+                            <span class="modal-cv-name-cast" id="modalCVNameCast">早見沙織</span>
+                            <div class="cv-info-icon" onclick="openVAInfo(event)">
+                                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgzMeyjN__N1vEIf6oxkLqqAVCmB2kZ6wEcyTQCXwEq2aBgHri5xgN3VL6ySC8U_qKa4QIdu1vRI74SxgwdyHhYSIo679XW3XNBRNLRLDUVYcVfi-lSv4P03gj_tWyAaDhrvXXWBJPnldyl37HMlhtnVwv556gAlZXvKrkfQC5oli4T0YGDNc3kuHrRW1M/s16000/staffcast_icon.png" alt="Info">
+                            </div>
+                        </div>
+                        <div class="modal-body-cast" id="modalBodyCast">
+                            <p>早行代宝石店での立派な宝石商。私のような生き方をしたいと思う人の中では注目中。相当生真面目で、物に生きることもあるが、心の中では注目中。相当生真面目で、物に生きることもある。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Character Avatar - Bottom Right -->
+                    <div class="character-avatar" onclick="openVAInfo(event)" style="cursor: pointer;">
+                        <img id="modalAvatarCast" src="https://i.pinimg.com/1200x/24/bf/37/24bf371bf7030039d0cdcf7bc0335644.jpg" alt="Voice Artist">
+                    </div>
+                    
+                    <!-- Character ID - Next to Avatar -->
+                    <div class="character-id">
+                        <img src="https://i.pinimg.com/736x/2b/4e/34/2b4e34656752fedb576d7b3c7d06bc6e.jpg" alt="Character ID">
+                        <span class="character-id-label">Character ID</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Artist Info Modal -->
+        <div class="va-info-modal" id="vaInfoModal" onclick="closeVAInfo()">
+            <div class="va-info-content" onclick="event.stopPropagation()">
+                <button class="va-info-close" onclick="closeVAInfo()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <div class="va-info-header-text">
+                    <h4>Voice Artist Info</h4>
+                    <p>Details about the dubbing work</p>
+                </div>
+                
+                <div class="va-info-body">
+                    <div class="va-info-row">
+                        <span class="va-info-label">Character</span>
+                        <span class="va-info-value" id="vaInfoCharacter">本城寺莉香</span>
+                    </div>
+                    <div class="va-info-row">
+                        <span class="va-info-label">Platform</span>
+                        <span class="va-info-value" id="vaInfoPlatform">TV Anime</span>
+                    </div>
+                    <div class="va-info-row">
+                        <span class="va-info-label">Season</span>
+                        <span class="va-info-value" id="vaInfoSeason">Fall</span>
+                    </div>
+                    <div class="va-info-row">
+                        <span class="va-info-label">Year</span>
+                        <span class="va-info-value" id="vaInfoYear">2024</span>
+                    </div>
+                    
+                    <!-- Navigation dots for multiple platforms -->
+                    <div class="va-platform-dots" id="vaPlatformDots" style="display: none; text-align: center; margin-top: 0.75rem;">
+                        <!-- Dots will be added dynamically -->
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Staff Modal -->
+        <div class="cast-modal" id="staffModalNew">
+            <div class="modal-overlay-cast"></div>
+            <div class="modal-content-cast">
+                <button class="modal-close-cast" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <!-- Navigation Arrows -->
+                <button class="modal-nav-arrow modal-prev-arrow" id="modalPrevStaff">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M15 18L9 12L15 6" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="modal-nav-arrow modal-next-arrow" id="modalNextStaff">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18L15 12L9 6" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                
+                <div class="modal-inner-cast">
+                    <div class="modal-image-cast">
+                        <img id="modalImageStaff" src="" alt="">
+                    </div>
+                    <div class="modal-info-cast">
+                        <h3 class="modal-name-cast" id="staffModalNameNew">Staff Name</h3>
+                        <div class="modal-cv-cast">
+                            <span class="modal-cv-label">ROLE</span>
+                            <span class="modal-cv-name-cast" id="staffModalRoleNew">Role</span>
+                        </div>
+                        <div class="modal-body-cast" id="staffModalBodyNew">
+                            <p>Staff description will appear here.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Character ID - Bottom Right -->
+                    <div class="character-id">
+                        <img id="staffCharacterIdImage" src="https://i.pinimg.com/736x/2b/4e/34/2b4e34656752fedb576d7b3c7d06bc6e.jpg" alt="Staff ID">
+                        <span class="character-id-label">Staff ID</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Where to Watch Section -->
+        <section class="where-to-watch-section" id="platfrom">
+            <div class="where-to-watch-container">
+                <h2 class="section-title">WHERE TO WATCH</h2>
+                <div class="platform-buttons-grid">
+                    <!-- Platforms will be loaded from JSON -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trailers Section -->
+        <section class="trailers-section" id="trailers">
+            <div class="trailers-container">
+                <h2 class="section-title">TRAILERS & MEDIA</h2>
+                
+                <!-- Video Grid -->
+                <div class="video-grid">
+                    <!-- Videos will be loaded from JSON -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="simple-footer">
+        <p>© 2024 TADB - Telugu Anime Database.All Rights Reserved.</p>
+    </footer>
+
+    <!-- Voice Artist Popup -->
+    <div id="voiceArtistPopup" class="va-popup">
+        <div class="va-popup-content">
+            <button class="va-close" id="closeVAPopup">&times;</button>
+            
+            <div class="va-header">
+                <div class="va-profile-large">
+                    <img src="https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg" alt="Voice Artist" id="vaProfileImg">
+                </div>
+                <h2 class="va-name" id="vaName">Miyuki Sawashiro</h2>
+            </div>
+            
+            <div class="va-details">
+                <div class="va-detail-row">
+                    <span class="va-detail-label">Series</span>
+                    <span class="va-detail-value" id="vaSeries">Your Anime Title</span>
+                </div>
+                <div class="va-detail-row">
+                    <span class="va-detail-label">Season</span>
+                    <span class="va-detail-value" id="vaSeason">Season 1</span>
+                </div>
+                <div class="va-detail-row">
+                    <span class="va-detail-label">Dubbing Year</span>
+                    <span class="va-detail-value" id="vaYear">2024</span>
+                </div>
+                <div class="va-detail-row">
+                    <span class="va-detail-label">Date of Birth</span>
+                    <span class="va-detail-value" id="vaDOB">June 2, 1985</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Popup Modal -->
+    <div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,31,77,0.95); z-index:999999; align-items:center; justify-content:center;">
+        <!-- Close Button -->
+        <button id="closeVideoModal" style="position:absolute; top:30px; right:30px; background:transparent; border:2px solid white; color:white; width:60px; height:60px; font-size:40px; cursor:pointer; z-index:1000; transition:all 0.3s;">&times;</button>
+        
+        <!-- Video Container -->
+        <div style="position:relative; width:90%; max-width:1200px; aspect-ratio:16/9;">
+            <iframe id="videoPlayer" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%;"></iframe>
+        </div>
+    </div>
+
+    <!-- Visual Change Info Popup - PREMIUM DESIGN -->
+    <div id="visualPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:999999; align-items:center; justify-content:center;">
+        <!-- Close Button -->
+        <button id="closeVisualPopup" style="position:absolute; top:30px; right:30px; background:rgba(255,255,255,0.1); border:2px solid white; color:white; width:50px; height:50px; font-size:30px; cursor:pointer; z-index:1000; transition:all 0.3s; backdrop-filter:blur(10px);">&times;</button>
+        
+        <!-- Content Box -->
+        <div style="position:relative; width:90%; max-width:1100px; height:auto; max-height:90%; background:#ffffff; box-shadow:0 30px 80px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden;">
+            
+            <!-- Decorative Top Border -->
+            <div style="height:8px; background:linear-gradient(90deg, #1e4a8a 0%, #133978 50%, #1e4a8a 100%);"></div>
+            
+            <!-- Top Section with Profile and Info -->
+            <div style="position:relative; display:flex; padding:3rem; gap:2.5rem; background:linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border-bottom:3px solid #1e4a8a; overflow:hidden;">
+                
+                <!-- Decorative SVG Background Elements -->
+                <svg style="position:absolute; top:-50px; right:-50px; width:300px; height:300px; opacity:0.05; z-index:0;" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="80" fill="#1e4a8a"/>
+                    <circle cx="100" cy="100" r="60" fill="none" stroke="#133978" stroke-width="2"/>
+                    <circle cx="100" cy="100" r="40" fill="none" stroke="#1e4a8a" stroke-width="2"/>
+                </svg>
+                
+                <svg style="position:absolute; bottom:-30px; left:-30px; width:150px; height:150px; opacity:0.05; z-index:0;" viewBox="0 0 100 100">
+                    <polygon points="50,10 90,90 10,90" fill="#1e4a8a"/>
+                </svg>
+                
+                <!-- Profile Image with Decorative Ring -->
+                <div style="flex-shrink:0; position:relative; z-index:1;">
+                    <svg style="position:absolute; top:-15px; left:-15px; width:210px; height:210px; z-index:0;" viewBox="0 0 210 210">
+                        <circle cx="105" cy="105" r="100" fill="none" stroke="#1e4a8a" stroke-width="2" stroke-dasharray="5,5" opacity="0.3"/>
+                        <circle cx="105" cy="105" r="95" fill="none" stroke="#133978" stroke-width="1" opacity="0.2"/>
+                    </svg>
+                    <img id="visualProfileImg" src="" alt="Profile" style="width:180px; height:180px; border-radius:50%; border:5px solid #1e4a8a; object-fit:cover; box-shadow:0 10px 30px rgba(30,74,138,0.3); position:relative; z-index:1;">
+                    <div style="position:absolute; bottom:10px; right:10px; width:40px; height:40px; background:linear-gradient(135deg, #1e4a8a 0%, #133978 100%); border-radius:50%; border:3px solid white; display:flex; align-items:center; justify-content:center; z-index:2; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Info Section -->
+                <div style="flex:1; display:flex; flex-direction:column; gap:1.5rem; position:relative; z-index:1;">
+                    
+                    <!-- Anime Name -->
+                    <div style="position:relative;">
+                        <div style="display:inline-flex; align-items:center; gap:0.5rem; background:#1e4a8a; color:white; padding:0.3rem 1rem; font-size:0.65rem; font-weight:700; letter-spacing:0.15em; margin-bottom:0.6rem; font-family:'Inter', sans-serif;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                                <path d="M2 17L12 22L22 17"/>
+                                <path d="M2 12L12 17L22 12"/>
+                            </svg>
+                            ANIME
+                        </div>
+                        <h3 id="visualAnime" style="color:#1a1a2e; font-size:1.5rem; margin:0; font-family:'IM Fell DW Pica', serif; font-weight:700; line-height:1.2;">Your Anime Title</h3>
+                    </div>
+                    
+                    <!-- Voice Actor -->
+                    <div style="position:relative;">
+                        <div style="display:inline-flex; align-items:center; gap:0.5rem; background:#1e4a8a; color:white; padding:0.3rem 1rem; font-size:0.65rem; font-weight:700; letter-spacing:0.15em; margin-bottom:0.6rem; font-family:'Inter', sans-serif;" id="visualLabel">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 14C14.21 14 16 12.21 16 10C16 7.79 14.21 6 12 6C9.79 6 8 7.79 8 10C8 12.21 9.79 14 12 14Z"/>
+                                <path d="M12 16C8.13 16 5 17.57 5 19.5V21H19V19.5C19 17.57 15.87 16 12 16Z"/>
+                            </svg>
+                            VOICE ACTOR
+                        </div>
+                        <h2 id="visualName" style="color:#1a1a2e; font-size:2rem; margin:0; font-family:'Noto Serif JP', serif; font-weight:700; line-height:1.2;">Sai Sujith</h2>
+                    </div>
+                    
+                    <!-- Character Name -->
+                    <div style="background:rgba(30,74,138,0.05); padding:1rem; border-left:4px solid #1e4a8a;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.65rem; font-weight:700; color:#888; letter-spacing:0.15em; margin-bottom:0.5rem; font-family:'Inter', sans-serif;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#888">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            </svg>
+                            CHARACTER NAME
+                        </div>
+                        <div id="visualCharName" style="font-size:1.2rem; font-weight:700; color:#1a1a2e; font-family:'Inter', sans-serif;">Anna Yanami</div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Season Details Grid -->
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-bottom:3px solid #e0e0e0; position:relative;">
+                <div style="background:#f8f9fa; padding:1.2rem 2rem; border-right:1px solid #e0e0e0; position:relative;">
+                    <svg style="position:absolute; top:10px; right:10px; width:30px; height:30px; opacity:0.1;" viewBox="0 0 24 24" fill="#1e4a8a">
+                        <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z"/>
+                    </svg>
+                    <div style="font-size:0.65rem; font-weight:700; color:#888; letter-spacing:0.1em; margin-bottom:0.6rem; font-family:'Inter', sans-serif;">SEASON</div>
+                    <div id="visualSeason" style="font-size:1.1rem; font-weight:700; color:#1e4a8a; font-family:'Inter', sans-serif;">Season 1</div>
+                </div>
+                <div style="background:#f8f9fa; padding:1.2rem 2rem; border-right:1px solid #e0e0e0; position:relative;">
+                    <svg style="position:absolute; top:10px; right:10px; width:30px; height:30px; opacity:0.1;" viewBox="0 0 24 24" fill="#1e4a8a">
+                        <path d="M9 11H7V13H9V11ZM13 11H11V13H13V11ZM17 11H15V13H17V11ZM19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z"/>
+                    </svg>
+                    <div style="font-size:0.65rem; font-weight:700; color:#888; letter-spacing:0.1em; margin-bottom:0.6rem; font-family:'Inter', sans-serif;">YEAR</div>
+                    <div id="visualYear" style="font-size:1.1rem; font-weight:700; color:#1e4a8a; font-family:'Inter', sans-serif;">2024</div>
+                </div>
+                <div style="background:#f8f9fa; padding:1.2rem 2rem; position:relative;">
+                    <svg style="position:absolute; top:10px; right:10px; width:30px; height:30px; opacity:0.1;" viewBox="0 0 24 24" fill="#1e4a8a">
+                        <path d="M21 3H3C1.9 3 1 3.9 1 5V17C1 18.1 1.9 19 3 19H8V21H16V19H21C22.1 19 23 18.1 23 17V5C23 3.9 22.1 3 21 3ZM21 17H3V5H21V17Z"/>
+                    </svg>
+                    <div style="font-size:0.65rem; font-weight:700; color:#888; letter-spacing:0.1em; margin-bottom:0.6rem; font-family:'Inter', sans-serif;">PLATFORM</div>
+                    <div id="visualPlatform" style="font-size:1.1rem; font-weight:700; color:#1e4a8a; font-family:'Inter', sans-serif;">Netflix, Crunchyroll</div>
+                </div>
+            </div>
+            
+            <!-- Description Section -->
+            <div style="padding:2.5rem 3rem; max-height:300px; overflow-y:auto; position:relative;">
+                <svg style="position:absolute; top:20px; right:20px; width:100px; height:100px; opacity:0.03; z-index:0;" viewBox="0 0 100 100">
+                    <rect x="10" y="10" width="30" height="30" fill="#1e4a8a"/>
+                    <rect x="60" y="10" width="30" height="30" fill="#133978"/>
+                    <rect x="10" y="60" width="30" height="30" fill="#133978"/>
+                    <rect x="60" y="60" width="30" height="30" fill="#1e4a8a"/>
+                </svg>
+                <h4 style="font-size:0.75rem; font-weight:700; color:#888; margin-bottom:1.2rem; letter-spacing:0.2em; text-transform:uppercase; font-family:'Inter', sans-serif; display:flex; align-items:center; gap:1rem; position:relative; z-index:1;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#888">
+                        <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM16 18H8V16H16V18ZM16 14H8V12H16V14ZM13 9V3.5L18.5 9H13Z"/>
+                    </svg>
+                    <span>DESCRIPTION</span>
+                    <div style="flex:1; height:2px; background:linear-gradient(90deg, #e0e0e0 0%, transparent 100%);"></div>
+                </h4>
+                <p id="visualInfo" style="color:#444; line-height:1.9; font-size:1rem; font-family:'Noto Serif JP', serif; margin:0; position:relative; z-index:1;">Sai Sujith is a talented voice actor who brings life to this character.</p>
+            </div>
+            
+            <!-- Decorative Bottom Border -->
+            <div style="height:6px; background:linear-gradient(90deg, #1e4a8a 0%, #133978 50%, #1e4a8a 100%);"></div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Embedded Post Data (for local file access without server) -->
+    <script>
+    // Embedded data disabled - loading from post-data.json instead
+    // window.EMBEDDED_POST_DATA = null;
+    </script>
+    
+    <script type="module" src="firebase-post-loader.js"></script>
+    <script src="post-data-loader.js"></script>
+    <script>
+    // ============================================
+    // MODAL CONTROLS - Staff & Cast
+    // Note: staffData and castData are loaded from post-data.json by post-data-loader.js
+    // ============================================
+
+    let currentStaffIndex = 0;
+    let currentCastIndex = 0;
+
+    // Navigation Functions
+    function navigateStaff(direction) {
+        if (!window.staffData) return;
+        if (direction === 'prev') {
+            currentStaffIndex = (currentStaffIndex - 1 + window.staffData.length) % window.staffData.length;
+        } else {
+            currentStaffIndex = (currentStaffIndex + 1) % window.staffData.length;
+        }
+        window.testStaffClick(currentStaffIndex);
+    }
+
+    function navigateCast(direction) {
+        if (!window.castData) return;
+        if (direction === 'prev') {
+            currentCastIndex = (currentCastIndex - 1 + window.castData.length) % window.castData.length;
+        } else {
+            currentCastIndex = (currentCastIndex + 1) % window.castData.length;
+        }
+        window.testCastClick(currentCastIndex);
+    }
+
+    // Close Modal Functions
+    function closeStaffModal() {
+        const modal = document.getElementById('staffModalNew');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    function closeCastModal() {
+        const modal = document.getElementById('castModal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // Initialize modal controls after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Staff Modal Controls
+        const staffModal = document.getElementById('staffModalNew');
+        if (staffModal) {
+            // Close button
+            const staffCloseBtn = staffModal.querySelector('.modal-close-cast');
+            if (staffCloseBtn) {
+                staffCloseBtn.addEventListener('click', closeStaffModal);
+            }
+            
+            // Overlay click
+            const staffOverlay = staffModal.querySelector('.modal-overlay-cast');
+            if (staffOverlay) {
+                staffOverlay.addEventListener('click', closeStaffModal);
+            }
+            
+            // Navigation arrows
+            const staffPrevBtn = document.getElementById('modalPrevStaff');
+            const staffNextBtn = document.getElementById('modalNextStaff');
+            if (staffPrevBtn) {
+                staffPrevBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navigateStaff('prev');
+                });
+            }
+            if (staffNextBtn) {
+                staffNextBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navigateStaff('next');
+                });
+            }
+        }
+
+        // Cast Modal Controls
+        const castModal = document.getElementById('castModal');
+        if (castModal) {
+            // Close button
+            const castCloseBtn = castModal.querySelector('.modal-close-cast');
+            if (castCloseBtn) {
+                castCloseBtn.addEventListener('click', closeCastModal);
+            }
+            
+            // Overlay click - close VA tooltip first if open, then cast modal
+            const castOverlay = castModal.querySelector('.modal-overlay-cast');
+            if (castOverlay) {
+                castOverlay.addEventListener('click', function() {
+                    // Check if VA tooltip is open
+                    const vaModal = document.getElementById('vaInfoModal');
+                    if (vaModal && vaModal.classList.contains('active')) {
+                        closeVAInfo();
+                    } else {
+                        closeCastModal();
+                    }
+                });
+            }
+            
+            // Navigation arrows
+            const castPrevBtn = document.getElementById('modalPrevCast');
+            const castNextBtn = document.getElementById('modalNextCast');
+            if (castPrevBtn) {
+                castPrevBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navigateCast('prev');
+                });
+            }
+            if (castNextBtn) {
+                castNextBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navigateCast('next');
+                });
+            }
+        }
+
+        // ESC key to close modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeStaffModal();
+                closeCastModal();
+            }
+        });
+
+        console.log('Staff & Cast modal controls initialized!');
+    });
+    
+    
+    // Floating Menu Button Toggle
+    const floatingMenuBtn = document.getElementById('floatingMenuBtn');
+    const topNavbar = document.getElementById('topNavbar');
+    
+    if (floatingMenuBtn && topNavbar) {
+        floatingMenuBtn.addEventListener('click', function() {
+            topNavbar.classList.toggle('active');
+        });
+        
+        // Close navbar when clicking on a link
+        document.querySelectorAll('.navbar-link, .back-button').forEach(link => {
+            link.addEventListener('click', function() {
+                topNavbar.classList.remove('active');
+            });
+        });
+        
+        // Close navbar when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!floatingMenuBtn.contains(e.target) && !topNavbar.contains(e.target)) {
+                topNavbar.classList.remove('active');
+            }
+        });
+    }
+    
+    // MEDIA TABS - INLINE WORKING VERSION
+    (function() {
+        console.log('Initializing media tabs...');
+        
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        console.log('Found tabs:', tabBtns.length);
+        console.log('Found videos:', videoCards.length);
+        
+        tabBtns.forEach(function(btn) {
+            btn.onclick = function() {
+                console.log('Tab clicked:', this.getAttribute('data-tab'));
+                
+                // Remove active from all
+                tabBtns.forEach(function(t) { t.classList.remove('active'); });
+                
+                // Add active to this
+                this.classList.add('active');
+                
+                // Filter videos
+                const category = this.getAttribute('data-tab');
+                videoCards.forEach(function(card) {
+                    if (category === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        if (card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            };
+        });
+        
+        // Video modal
+        const videoModal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const closeVideoBtn = document.getElementById('closeVideoModal');
+        
+        videoCards.forEach(function(card) {
+            card.onclick = function() {
+                const iframe = this.querySelector('iframe');
+                if (iframe && videoPlayer && videoModal) {
+                    videoPlayer.src = iframe.src + '?autoplay=1';
+                    videoModal.style.display = 'flex';
+                }
+            };
+        });
+        
+        if (closeVideoBtn) {
+            closeVideoBtn.onclick = function() {
+                videoModal.style.display = 'none';
+                videoPlayer.src = '';
+            };
+        }
+        
+        if (videoModal) {
+            videoModal.onclick = function(e) {
+                if (e.target === videoModal) {
+                    videoModal.style.display = 'none';
+                    videoPlayer.src = '';
+                }
+            };
+        }
+        
+        console.log('Media tabs initialized!');
+    })();
+    
+    // Visual Change Popup - WORKING VERSION
+    document.addEventListener('DOMContentLoaded', function() {
+        const visualPopup = document.getElementById('visualPopup');
+        const closeVisualBtn = document.getElementById('closeVisualPopup');
+        
+        const visualData = {
+            label: 'VOICE ACTOR',
+            name: 'Sai Sujith',
+            season: 'Season 1',
+            year: '2024',
+            platform: 'Netflix, Crunchyroll',
+            profileImg: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwALrO96FUcdMYrVONs7MYHgDAHXUE-g-6YgKSUx2tSltG_77AcOyuyravuihg1H8fKn86vbmk2CE9Y85GiE2mEwa6V597tH74Aq2kd0eNIEL1Ka9-OMtbhDR6Iq_NQEIUOEwg7IUuSX-0-uw2SmWIZ9x9b1-u6fwsQ0_8U5gDCxfwQ8MXxPKonx4KT6I/s16000/Uncle%20look%20Vandhuducho%20%F0%9F%98%90.jpg',
+            info: 'Sai Sujith is a talented voice actor who brings life to this character. With years of experience in the anime industry, he has voiced numerous memorable characters across different series. His dedication to the craft and ability to capture the essence of each character makes him a standout performer in the Telugu dubbing community. He continues to inspire fans with his exceptional voice acting skills and passion for anime.'
+        };
+        
+        console.log('Visual popup script loaded');
+        
+        // Store current character name globally
+        let currentCharacterName = '';
+        
+        // Find all buttons inside the character popup that have the visual change images
+        setTimeout(function() {
+            const allButtons = document.querySelectorAll('button');
+            console.log('Total buttons found:', allButtons.length);
+            
+            allButtons.forEach(function(btn, index) {
+                const img = btn.querySelector('img');
+                if (img && img.src.includes('blogger.googleusercontent.com')) {
+                    console.log('Found visual change button:', index);
+                    btn.style.cursor = 'pointer';
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('Visual button clicked!');
+                        
+                        // Get anime name from main title
+                        const animeTitle = document.querySelector('.main-title');
+                        const animeName = animeTitle ? animeTitle.textContent : 'Your Anime Title';
+                        
+                        document.getElementById('visualAnime').textContent = animeName;
+                        document.getElementById('visualLabel').textContent = visualData.label;
+                        document.getElementById('visualName').textContent = visualData.name;
+                        document.getElementById('visualCharName').textContent = currentCharacterName || 'Anna Yanami';
+                        document.getElementById('visualSeason').textContent = visualData.season;
+                        document.getElementById('visualYear').textContent = visualData.year;
+                        document.getElementById('visualPlatform').textContent = visualData.platform;
+                        document.getElementById('visualProfileImg').src = visualData.profileImg;
+                        document.getElementById('visualInfo').textContent = visualData.info;
+                        visualPopup.style.display = 'flex';
+                    });
+                }
+            });
+        }, 500);
+        
+        if (closeVisualBtn) {
+            closeVisualBtn.addEventListener('click', function() {
+                console.log('Closing visual popup');
+                visualPopup.style.display = 'none';
+            });
+        }
+        
+        if (visualPopup) {
+            visualPopup.addEventListener('click', function(e) {
+                if (e.target === visualPopup) {
+                    console.log('Closing visual popup (outside click)');
+                    visualPopup.style.display = 'none';
+                }
+            });
+        }
+    });
+    
+    // Voice Artist Popup
+    document.addEventListener('DOMContentLoaded', function() {
+        const cvProfile = document.getElementById('cvProfile');
+        const cvInfoBtn = document.getElementById('cvInfoBtn');
+        const vaPopup = document.getElementById('voiceArtistPopup');
+        const closeVAPopup = document.getElementById('closeVAPopup');
+        
+        // Voice artist data
+        const voiceArtistData = {
+            name: 'Miyuki Sawashiro',
+            series: 'Your Anime Title',
+            season: 'Season 1',
+            year: '2024',
+            dob: 'June 2, 1985',
+            image: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+        };
+        
+        function openVAPopup() {
+            document.getElementById('vaName').textContent = voiceArtistData.name;
+            document.getElementById('vaSeries').textContent = voiceArtistData.series;
+            document.getElementById('vaSeason').textContent = voiceArtistData.season;
+            document.getElementById('vaYear').textContent = voiceArtistData.year;
+            document.getElementById('vaDOB').textContent = voiceArtistData.dob;
+            document.getElementById('vaProfileImg').src = voiceArtistData.image;
+            vaPopup.classList.add('active');
+        }
+        
+        // Open popup on image click
+        if (cvProfile) {
+            cvProfile.addEventListener('click', openVAPopup);
+        }
+        
+        // Open popup on info button click
+        if (cvInfoBtn) {
+            cvInfoBtn.addEventListener('click', openVAPopup);
+        }
+        
+        // Close popup
+        if (closeVAPopup) {
+            closeVAPopup.addEventListener('click', function() {
+                vaPopup.classList.remove('active');
+            });
+        }
+        
+        // Close on outside click
+        if (vaPopup) {
+            vaPopup.addEventListener('click', function(e) {
+                if (e.target === vaPopup) {
+                    vaPopup.classList.remove('active');
+                }
+            });
+        }
+    });
+    
+    // Character Thumbnails Sliding on Mobile
+    document.addEventListener('DOMContentLoaded', function() {
+        const thumbContainer = document.getElementById('characterThumbnails');
+        const thumbPrev = document.getElementById('thumbPrev');
+        const thumbNext = document.getElementById('thumbNext');
+        
+        if (thumbPrev && thumbNext && thumbContainer) {
+            thumbPrev.addEventListener('click', function() {
+                thumbContainer.scrollBy({
+                    left: -200,
+                    behavior: 'smooth'
+                });
+            });
+            
+            thumbNext.addEventListener('click', function() {
+                thumbContainer.scrollBy({
+                    left: 200,
+                    behavior: 'smooth'
+                });
+            });
+        }
+    });
+    
+    // Staff & Cast Character Switching
+    document.addEventListener('DOMContentLoaded', function() {
+        const characters = [
+            {
+                nameJp: 'Takashiro Mosei',
+                nameMain: 'Takashiro Mosei',
+                cv: 'Miyuki Sawashiro',
+                description: ['A young novelist.', 'After her sister and brother-in-law died in a traffic accident, she took in her orphaned niece, Tanami Miyako.', 'She is shy around people.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/momo_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 2',
+                nameMain: 'Character 2',
+                cv: 'Voice Actor 2',
+                description: ['Character 2 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/ken_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 3',
+                nameMain: 'Character 3',
+                cv: 'Voice Actor 3',
+                description: ['Character 3 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://darkmoon-tba.com/assets_teaser/img/chara/chara_7.png',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 4',
+                nameMain: 'Character 4',
+                cv: 'Voice Actor 4',
+                description: ['Character 4 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/ken_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 5',
+                nameMain: 'Character 5',
+                cv: 'Voice Actor 5',
+                description: ['Character 5 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/momo_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 6',
+                nameMain: 'Character 6',
+                cv: 'Voice Actor 6',
+                description: ['Character 6 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/ken_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/378806bf7c5224814197696fa960f998.jpg'
+            },
+            {
+                nameJp: 'Character Name 7',
+                nameMain: 'Character 7',
+                cv: 'Voice Actor 7',
+                description: ['Character 7 description.', 'Detailed information about this character.', 'Personality traits and characteristics.'],
+                image: 'https://anime-dandadan.com/_assets/images/char/detail/webp/momo_pc.webp',
+                thumb: 'https://i.pinimg.com/1200x/37/88/06/3788ffff?text=7'
+            }
+        ];
+        
+        let currentCharIndex = 0;
+        
+        function updateCharacter(index) {
+            const char = characters[index];
+            
+            // Update text content
+            document.querySelector('.char-name-jp').textContent = char.nameJp;
+            document.querySelector('.char-name-main').textContent = char.nameMain;
+            document.querySelector('.cv-name').textContent = char.cv;
+            
+            // Update description
+            const descContainer = document.querySelector('.char-description');
+            descContainer.innerHTML = char.description.map(p => `<p>${p}</p>`).join('');
+            
+            // Update image
+            document.querySelector('.char-main-image').src = char.image;
+            
+            // Update CV profile image
+            const cvProfileImg = document.querySelector('.cv-profile img');
+            if (cvProfileImg) {
+                cvProfileImg.src = char.thumb;
+            }
+            
+            // Update active thumbnail
+            document.querySelectorAll('.char-thumb').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+            
+            currentCharIndex = index;
+        }
+        
+        // Thumbnail click handlers
+        document.querySelectorAll('.char-thumb').forEach((thumb, index) => {
+            thumb.addEventListener('click', function() {
+                updateCharacter(index);
+            });
+        });
+        
+        // Navigation button handlers
+        document.querySelector('.prev-char').addEventListener('click', function() {
+            const newIndex = (currentCharIndex - 1 + characters.length) % characters.length;
+            updateCharacter(newIndex);
+        });
+        
+        document.querySelector('.next-char').addEventListener('click', function() {
+            const newIndex = (currentCharIndex + 1) % characters.length;
+            updateCharacter(newIndex);
+        });
+    });
+    
+    // Season Tabs Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const seasonTabs = document.querySelectorAll('.season-tab');
+        const seasonContents = document.querySelectorAll('.season-content');
+        
+        seasonTabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                const season = this.getAttribute('data-season');
+                
+                // Remove active from all tabs
+                seasonTabs.forEach(function(t) {
+                    t.classList.remove('active');
+                });
+                
+                // Remove active from all contents
+                seasonContents.forEach(function(c) {
+                    c.classList.remove('active');
+                });
+                
+                // Add active to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                document.getElementById(season).classList.add('active');
+            });
+        });
+    });
+    </script>
+</body>
+</html>
